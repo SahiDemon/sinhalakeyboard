@@ -1,0 +1,42 @@
+{
+  "manifest_version": 3,
+  "name": "Sinhala Singlish Keyboard",
+  "version": "1.0",
+  "description": "Type Sinhala seamlessly anywhere on the web using Singlish transliteration. Includes support for rich text editors.",
+  "permissions": [
+    "storage",
+    "scripting",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "src/background/sw.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["src/core/transliterate.js", "src/content/content.js"],
+      "css": ["src/content/content.css"],
+      "all_frames": true
+    }
+  ],
+  "action": {
+    "default_popup": "src/popup/popup.html",
+    "default_title": "Sinhala Singlish Keyboard"
+  },
+  "options_ui": {
+    "page": "src/options/options.html",
+    "open_in_tab": true
+  },
+  "commands": {
+    "toggle-keyboard": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+S",
+        "mac": "Command+Shift+S"
+      },
+      "description": "Toggle Sinhala Singlish Keyboard"
+    }
+  }
+}

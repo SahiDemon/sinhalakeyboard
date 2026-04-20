@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Sinhala Keyboard Settings</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: #f4f6f8;
+      color: #333;
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+    h1 {
+      border-bottom: 2px solid #eaeaea;
+      padding-bottom: 10px;
+    }
+    .card {
+      background: white;
+      border-radius: 8px;
+      padding: 25px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    }
+    .setting-group {
+      margin-bottom: 20px;
+    }
+    .setting-group label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+    .setting-row {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 10px;
+    }
+    .desc {
+      color: #666;
+      font-size: 14px;
+      margin-bottom: 15px;
+    }
+    button {
+      background: #007bff;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: bold;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+    .success-msg {
+      color: #4CAF50;
+      margin-left: 10px;
+      font-weight: bold;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <h1>Sinhala Keyboard Settings</h1>
+
+  <div class="card">
+    <div class="setting-group">
+      <h2>General Preferences</h2>
+      
+      <div class="setting-row">
+        <input type="checkbox" id="sinhalaToggle">
+        <label for="sinhalaToggle" style="margin-bottom:0">Enable Sinhala Typing</label>
+      </div>
+      <p class="desc">Quickly toggle with <strong>Ctrl+Shift+S</strong></p>
+
+      <div class="setting-row">
+        <input type="checkbox" id="visualIndicatorToggle">
+        <label for="visualIndicatorToggle" style="margin-bottom:0">Show Visual Cursor Indicator</label>
+      </div>
+      <p class="desc">Shows a small green badge when Sinhala mode is ON.</p>
+
+    </div>
+    
+    <button id="saveBtn">Save Settings</button>
+    <span id="saveMsg" class="success-msg">Settings Saved!</span>
+  </div>
+
+  <div class="card">
+    <h2>Singlish Mapping Help</h2>
+    <p class="desc">Type naturally in English to generate Sinhala output. E.g. 'amma' -> අම්මා</p>
+    <ul>
+      <li>a -> අ, aa -> ආ, A -> ඇ, AA -> ඈ</li>
+      <li>k -> ක්, ka -> ක, kaa -> කා</li>
+      <li>nnd -> ඳ, nng -> ඟ</li>
+    </ul>
+    <p><em>(More mapping features coming soon)</em></p>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>
